@@ -1,0 +1,151 @@
+{
+ "exp2": {
+  "table": [
+   {
+    "config": "ipwhois_default",
+    "n": 1000,
+    "records": 920,
+    "coverage_pct": 92.0,
+    "ci_lo": 90.1534,
+    "ci_hi": 93.5252,
+    "country_pct": 62.9,
+    "name_pct": 90.5,
+    "handle_pct": 92.0,
+    "start_pct": 92.0,
+    "end_pct": 92.0,
+    "registrant_pct": 64.1,
+    "abuse_email_pct": 59.1,
+    "median_s": 0.26,
+    "p95_s": 1.6031,
+    "wall_s_4workers": 201.2173,
+    "lookups_per_s": 4.9698,
+    "retried": null
+   },
+   {
+    "config": "ipwhois_no_nir",
+    "n": 1000,
+    "records": 916,
+    "coverage_pct": 91.6,
+    "ci_lo": 89.7175,
+    "ci_hi": 93.1641,
+    "country_pct": 67.0,
+    "name_pct": 90.1,
+    "handle_pct": 91.6,
+    "start_pct": 91.6,
+    "end_pct": 91.6,
+    "registrant_pct": 59.6,
+    "abuse_email_pct": 63.1,
+    "median_s": 0.29,
+    "p95_s": 2.0397,
+    "wall_s_4workers": 249.6868,
+    "lookups_per_s": 4.005,
+    "retried": null
+   },
+   {
+    "config": "iana_bootstrap",
+    "n": 1000,
+    "records": 1000,
+    "coverage_pct": 100.0,
+    "ci_lo": 99.6173,
+    "ci_hi": 100.0,
+    "country_pct": 67.0,
+    "name_pct": 98.5,
+    "handle_pct": 100.0,
+    "start_pct": 100.0,
+    "end_pct": 100.0,
+    "registrant_pct": 68.0,
+    "abuse_email_pct": 92.2,
+    "median_s": 0.0885,
+    "p95_s": 0.362,
+    "wall_s_4workers": 33.8582,
+    "lookups_per_s": 29.5349,
+    "retried": 2.0
+   },
+   {
+    "config": "dual_path",
+    "n": 1000,
+    "records": 1000,
+    "coverage_pct": 100.0,
+    "ci_lo": 99.6173,
+    "ci_hi": 100.0,
+    "country_pct": 67.0,
+    "name_pct": 98.5,
+    "handle_pct": 100.0,
+    "start_pct": 100.0,
+    "end_pct": 100.0,
+    "registrant_pct": 68.0,
+    "abuse_email_pct": 67.0,
+    "median_s": 0.2855,
+    "p95_s": 4.2195,
+    "wall_s_4workers": 203.9666,
+    "lookups_per_s": 4.9028,
+    "retried": null
+   }
+  ],
+  "country_identical_vs_bootstrap": {
+   "ipwhois_default": {
+    "both": 629,
+    "identical": 629
+   },
+   "ipwhois_no_nir": {
+    "both": 670,
+    "identical": 670
+   },
+   "dual_path": {
+    "both": 670,
+    "identical": 670
+   }
+  },
+  "failures_by_registry": [
+   {
+    "config": "ipwhois_default",
+    "registry": "arin",
+    "n": 39
+   },
+   {
+    "config": "ipwhois_no_nir",
+    "registry": "arin",
+    "n": 84
+   }
+  ],
+  "failures_by_type": [
+   {
+    "config": "ipwhois_default",
+    "error_type": "HTTPLookupError",
+    "n": 80
+   },
+   {
+    "config": "ipwhois_no_nir",
+    "error_type": "HTTPLookupError",
+    "n": 84
+   }
+  ],
+  "meta": {
+   "python": "3.13.18",
+   "faenrich": "1.1.0",
+   "n_all": 9986,
+   "n_sample": 1000,
+   "ipwhois": "1.3.0",
+   "exp2_start_utc": "2026-12-13T01:22:54Z",
+   "exp2_wall_s": {
+    "ipwhois_default": 201.21729969978333,
+    "dual_path_fallback": 2.749297618865967,
+    "ipwhois_no_nir": 249.68675017356873,
+    "iana_bootstrap": 33.85824179649353
+   },
+   "workers": 4
+  },
+  "failure_detail": {
+   "ipwhois_default": {
+    "krnic_web_whois": 41,
+    "arin_rdap_http": 39
+   },
+   "ipwhois_no_nir": {
+    "krnic_web_whois": 0,
+    "arin_rdap_http": 84
+   },
+   "failing_in_both_ipwhois_configs": 16,
+   "source": "exp2_report.py output in the Colab session of 2026-12-13 01:22 UTC"
+  }
+ }
+}
