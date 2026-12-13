@@ -1,0 +1,107 @@
+{
+ "records": 9986,
+ "dataset": 9986,
+ "reconcile": {
+  "agree": 5949,
+  "conflict": 635,
+  "not_comparable_structural": 3364,
+  "region_code": 27,
+  "not_comparable_failure": 11
+ },
+ "relabelled": 23,
+ "agree": 5949,
+ "comparable": 6584,
+ "cond_agreement": 90.3554070473876,
+ "ci_lo": 89.61864124905917,
+ "ci_hi": 91.04510928617718,
+ "coverage": 65.93230522731825,
+ "yield": 59.57340276386942,
+ "window_start_utc": "2026-12-13 02:08",
+ "window_min": 20.626780001322427,
+ "requests": {
+  "geoip": 9986,
+  "rdap": 10497
+ },
+ "failed_attempts": {
+  "rdap|arin|connection_error": 1,
+  "rdap|lacnic|connection_error": 1,
+  "rdap|lacnic|rate_limited": 520
+ },
+ "second_pass": 72,
+ "recovered_second_pass": 61,
+ "unresolved": {
+  "lacnic|rate_limited": 11
+ },
+ "state": {
+  "status": "complete",
+  "cause": null,
+  "done": 9986,
+  "total": 9986,
+  "pending": 0,
+  "reconcile": {
+   "agree": 5926,
+   "conflict": 658,
+   "not_comparable_structural": 3364,
+   "region_code": 27,
+   "not_comparable_failure": 11
+  },
+  "seconds_this_session": 1240.26,
+  "policy": {
+   "max_attempts": 5,
+   "backoff_base": 0.5,
+   "backoff_cap": 30.0,
+   "timeout": 10,
+   "time_scale": 1.0,
+   "breaker_threshold": 8,
+   "cooldowns": [
+    60.0,
+    120.0,
+    240.0
+   ],
+   "pace": 0.0,
+   "adaptive_pace_step": 0.25,
+   "adaptive_pace_max": 5.0
+  },
+  "faenrich_version": "1.1.0"
+ },
+ "rdap_country_present_by_registry": {
+  "afrinic": 98.47,
+  "apnic": 100.0,
+  "arin": 0.09,
+  "lacnic": 45.88,
+  "ripencc": 100.0
+ },
+ "gap_all": {
+  "agree": 5829,
+  "comparable": 6580,
+  "cond_agreement": 88.58662613981762,
+  "ci_lo": 87.79571447138795,
+  "ci_hi": 89.3325097083841,
+  "coverage": 65.89224914880833,
+  "yield": 58.371720408572
+ },
+ "paired": {
+  "n": 6573,
+  "agree_same_pct": 90.36969420356002,
+  "agree_gap_pct": 88.58968507530808,
+  "table_same_rows_gap_cols": [
+   [
+    623,
+    10
+   ],
+   [
+    127,
+    5813
+   ]
+  ],
+  "mcnemar_p": 5.705538550403241e-27,
+  "rdap_changed": 138,
+  "geo_changed": 58,
+  "only_same_agrees": 127,
+  "only_same_rdap_moved": 102,
+  "only_same_geo_moved": 31,
+  "only_gap_agrees": 10,
+  "only_gap_rdap_moved": 6,
+  "only_gap_geo_moved": 4
+ }
+}
