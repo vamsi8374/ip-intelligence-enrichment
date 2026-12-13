@@ -32,7 +32,7 @@ from dataclasses import asdict, dataclass
 
 import requests
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 TRANSIENT = {"rate_limited", "server_error", "timeout", "connection_error", "parse_error", "schema_error"}
 FATAL = {"auth_error", "quota_exhausted"}
@@ -396,11 +396,22 @@ class Store:
         self.fh.close()
 
 
+def _key(prefix: str, field: str, src: Source) -> str:
+    """Record key for a source field. `<prefix>_country` always holds the country code compared in
+    reconciliation; a source whose code field is not called "country" (IPinfo Lite: "country_code")
+    keeps its "country" field, the country name, as `<prefix>_country_name`. (Up to 1.1.0 the name
+    overwrote the code in `<prefix>_country`; reconciliation labels were computed before that and are
+    unaffected, except for records whose GeoIP answer was reused in a retry pass.)"""
+    if field == "country" and src.country_key != "country":
+        return f"{prefix}_country_name"
+    return f"{prefix}_{field}"
+
+
 def _reuse(prev: dict | None, prefix: str, src: Source):
     """A source's settled result from an earlier attempt at this record, so it is not re-queried."""
     if not prev or prev.get(f"{prefix}_outcome") not in DEFINITIVE:
         return None, None
-    fields = {f: prev.get(f"{prefix}_{f}") for f in src.fields if f != src.country_key}
+    fields = {f: prev.get(_key(prefix, f, src)) for f in src.fields if f != src.country_key}
     fields[src.country_key] = prev.get(f"{prefix}_country")
     res = FetchResult(prev[f"{prefix}_outcome"], None, prev.get(f"{prefix}_attempts", 0), prev.get(f"{prefix}_http"), None, 0.0)
     return res, fields
@@ -424,8 +435,8 @@ def enrich_one(ip: str, rdap: Fetcher, geo: Fetcher, prev: dict | None = None) -
            "geo_outcome": gr.outcome, "geo_attempts": gr.attempts, "geo_http": gr.http_status,
            "rdap_country": rc, "rdap_country_status": rs, "geo_country": gc, "geo_country_status": gs,
            "reconcile": reconcile(rc, rs, gc, gs), "t_done": round(time.time(), 3)}
-    rec.update({f"rdap_{k}": v for k, v in rf.items() if k != rdap.src.country_key})
-    rec.update({f"geo_{k}": v for k, v in gf.items() if k != geo.src.country_key})
+    rec.update({_key("rdap", k, rdap.src): v for k, v in rf.items() if k != rdap.src.country_key})
+    rec.update({_key("geo", k, geo.src): v for k, v in gf.items() if k != geo.src.country_key})
     return rec
 
 
