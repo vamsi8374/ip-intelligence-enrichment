@@ -129,6 +129,7 @@ Key findings (revised December 2026):
 - RDAP returned a registry record for 99.99% of addresses when two query paths were combined, but its country field is absent for all ARIN records.
 - The 83.90% missing GeoIP values in the first collection were caused by the pipeline, not by IPinfo: responses stopped after the first 1,608 records and the failures were not logged. A logged re-run returned a country for every address.
 - Where both sources reported a country, they agreed for 88.05% of addresses. Agreement measures consistency between the sources, not accuracy.
+- Collected in one 21-minute session (13 Dec 2026), RDAP and GeoIP agreed for 90.36% of 6,584 comparable addresses; on 6,573 addresses comparable in both, the eight-month gap between the original collections had lowered agreement from 90.37% to 88.59%.
 - Under controlled, replayed API failures, the original pipeline lost up to 83.90% of records without reporting an error; the failure-aware pipeline below completed every record.
 
 ## 🛡️ Failure-Aware Enrichment (revision, December 2026)
@@ -138,7 +139,7 @@ The `failure_aware_enrichment/` folder contains the code for the revised study:
 - `faenrich.py`: a failure-aware enrichment library (needs only `requests`). It classifies every request outcome, retries temporary failures with backoff, stops instead of writing empty records when a quota is exhausted, resumes interrupted runs from checkpoints, logs every request (never the API token), and records why each missing value is missing.
 - `mockserver.py`, `harness.py`, `run_exp1.py`, `exp1_aggregate.py`, `exp1_checks.py`: Experiment 1, which replays recorded responses for 9,986 addresses under eight scenarios and compares the original and failure-aware pipelines.
 - `make_live_notebook.py`, `analyze_live.py`: Experiments 2 and 3 (live RDAP lookup strategies and same-window collection), run in Google Colab.
-- `results/`: the Experiment 1 results and the timing comparison.
+- `results/`: the results of all three experiments, including the raw files of the live Colab run (`live_results_2026-12-13.zip`).
 
 See `failure_aware_enrichment/README.md` for how to run each experiment.
 📂 Data Availability
