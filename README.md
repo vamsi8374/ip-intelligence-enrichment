@@ -92,6 +92,7 @@ ip-intelligence-enrichment/
 │── ip_enrichment.py # Python script version
 │── ips.xlsx # Sample input dataset
 │── ip_enriched_output.csv # Example output
+│── failure_aware_enrichment/ # Failure-aware library, replay server and experiments (see below)
 │── README.md
 ## 🛠 Technologies Used
 
@@ -114,6 +115,7 @@ To run this pipeline:
 2. Install dependencies:
    ```bash
    pip install pandas requests ipwhois
+   ```
 
 **Set your API key:
 
@@ -123,10 +125,22 @@ export IPINFO_TOKEN="your_api_key"
 📄 Research Context
 This pipeline was developed as part of a research study evaluating the reliability of IP geolocation vs. ownership attribution in cybersecurity investigations.
 
-Key findings:
--RDAP provides highly reliable ownership data
--GeoIP shows high missing values and inconsistencies
--Multi-source enrichment improves analysis accuracy
+Key findings (revised December 2026):
+- RDAP returned a registry record for 99.99% of addresses when two query paths were combined, but its country field is absent for all ARIN records.
+- The 83.90% missing GeoIP values in the first collection were caused by the pipeline, not by IPinfo: responses stopped after the first 1,608 records and the failures were not logged. A logged re-run returned a country for every address.
+- Where both sources reported a country, they agreed for 88.05% of addresses. Agreement measures consistency between the sources, not accuracy.
+- Under controlled, replayed API failures, the original pipeline lost up to 83.90% of records without reporting an error; the failure-aware pipeline below completed every record.
+
+## 🛡️ Failure-Aware Enrichment (revision, December 2026)
+
+The `failure_aware_enrichment/` folder contains the code for the revised study:
+
+- `faenrich.py`: a failure-aware enrichment library (needs only `requests`). It classifies every request outcome, retries temporary failures with backoff, stops instead of writing empty records when a quota is exhausted, resumes interrupted runs from checkpoints, logs every request (never the API token), and records why each missing value is missing.
+- `mockserver.py`, `harness.py`, `run_exp1.py`, `exp1_aggregate.py`, `exp1_checks.py`: Experiment 1, which replays recorded responses for 9,986 addresses under eight scenarios and compares the original and failure-aware pipelines.
+- `make_live_notebook.py`, `analyze_live.py`: Experiments 2 and 3 (live RDAP lookup strategies and same-window collection), run in Google Colab.
+- `results/`: the Experiment 1 results and the timing comparison.
+
+See `failure_aware_enrichment/README.md` for how to run each experiment.
 📂 Data Availability
 Dataset source: https://www.abuseipdb.com
 Code available in this repository
