@@ -1,0 +1,661 @@
+{
+ "overall": {
+  "n": 9986,
+  "runs_total": 40,
+  "runs_fa": 20,
+  "fa_all_complete": true,
+  "fa_min_complete": 100.0,
+  "fa_silent_total": 0,
+  "fa_wrong_total": 0,
+  "fa_cause_min": 100.0,
+  "fa_agree_err_max_abs": 0.0,
+  "fa_req_min": 2.0,
+  "fa_req_max": 2.612056879631484,
+  "fa_req_mean_faults": 2.177121654526864,
+  "fa_dup_total": 5,
+  "fa_dup_max_run": 1,
+  "orig_wrong_total": 0,
+  "orig_scen_with_loss": 6,
+  "orig_min_complete": 16.102543560985378,
+  "orig_max_abs_agree_err": 5.545151485439746,
+  "orig_cause_max": 0.0,
+  "truth_cond_agreement": 88.58662613981762,
+  "truth_comparable": 6580
+ },
+ "scenarios": {
+  "clean": {
+   "label": "No failures",
+   "original": {
+    "runs": 1,
+    "seeds": [
+     1
+    ],
+    "complete_mean": 100.0,
+    "complete_min": 100.0,
+    "complete_max": 100.0,
+    "complete_records_min": 9986,
+    "lost_fields_mean": 0.0,
+    "silent_mean": 0.0,
+    "silent_max": 0,
+    "wrong_total": 0,
+    "req_mean": 2.0,
+    "req_max": 2.0,
+    "wall_mean": 53.08,
+    "agree_err_mean": 0.0,
+    "agree_err_min": 0.0,
+    "agree_err_max": 0.0,
+    "cause_pct_mean": 0.0,
+    "cause_pct_min": 0.0,
+    "dup_mean": 0.0,
+    "dup_max": 0,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 0,
+    "events": [
+     []
+    ]
+   },
+   "failure_aware": {
+    "runs": 1,
+    "seeds": [
+     1
+    ],
+    "complete_mean": 100.0,
+    "complete_min": 100.0,
+    "complete_max": 100.0,
+    "complete_records_min": 9986,
+    "lost_fields_mean": 0.0,
+    "silent_mean": 0.0,
+    "silent_max": 0,
+    "wrong_total": 0,
+    "req_mean": 2.000100140196275,
+    "req_max": 2.000100140196275,
+    "wall_mean": 48.3,
+    "agree_err_mean": 0.0,
+    "agree_err_min": 0.0,
+    "agree_err_max": 0.0,
+    "cause_pct_mean": 100.0,
+    "cause_pct_min": 100.0,
+    "dup_mean": 1.0,
+    "dup_max": 1,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 1,
+    "events": [
+     []
+    ]
+   },
+   "wall_ratio": 0.9099472494348153
+  },
+  "quota": {
+   "label": "Daily quota",
+   "original": {
+    "runs": 1,
+    "seeds": [
+     1
+    ],
+    "complete_mean": 16.102543560985378,
+    "complete_min": 16.102543560985378,
+    "complete_max": 16.102543560985378,
+    "complete_records_min": 1608,
+    "lost_fields_mean": 8378.0,
+    "silent_mean": 8378.0,
+    "silent_max": 8378,
+    "wrong_total": 0,
+    "req_mean": 2.0,
+    "req_max": 2.0,
+    "wall_mean": 52.82,
+    "agree_err_mean": -5.545151485439746,
+    "agree_err_min": -5.545151485439746,
+    "agree_err_max": -5.545151485439746,
+    "cause_pct_mean": 0.0,
+    "cause_pct_min": 0.0,
+    "dup_mean": 0.0,
+    "dup_max": 0,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 0,
+    "events": [
+     []
+    ]
+   },
+   "failure_aware": {
+    "runs": 1,
+    "seeds": [
+     1
+    ],
+    "complete_mean": 100.0,
+    "complete_min": 100.0,
+    "complete_max": 100.0,
+    "complete_records_min": 9986,
+    "lost_fields_mean": 0.0,
+    "silent_mean": 0.0,
+    "silent_max": 0,
+    "wrong_total": 0,
+    "req_mean": 2.003304626477068,
+    "req_max": 2.003304626477068,
+    "wall_mean": 48.89,
+    "agree_err_mean": 0.0,
+    "agree_err_min": 0.0,
+    "agree_err_max": 0.0,
+    "cause_pct_mean": 100.0,
+    "cause_pct_min": 100.0,
+    "dup_mean": 1.0,
+    "dup_max": 1,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 1,
+    "events": [
+     [
+      {
+       "event": "suspended",
+       "t": 8.97,
+       "cause": "geoip:quota_exhausted",
+       "done": 1614,
+       "failed": 6
+      }
+     ]
+    ]
+   },
+   "wall_ratio": 0.9255963650132526
+  },
+  "rate_limit": {
+   "label": "Rate limit",
+   "original": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 56.262100273716534,
+    "complete_min": 52.67374324053675,
+    "complete_max": 59.08271580212297,
+    "complete_records_min": 5260,
+    "lost_fields_mean": 6017.333333333333,
+    "silent_mean": 6017.333333333333,
+    "silent_max": 6180,
+    "wrong_total": 0,
+    "req_mean": 2.0,
+    "req_max": 2.0,
+    "wall_mean": 53.39000000000001,
+    "agree_err_mean": -0.24075733437168856,
+    "agree_err_min": -0.2857016897060589,
+    "agree_err_max": -0.1750942008690685,
+    "cause_pct_mean": 0.0,
+    "cause_pct_min": 0.0,
+    "dup_mean": 0.0,
+    "dup_max": 0,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 0,
+    "events": [
+     [],
+     [],
+     []
+    ]
+   },
+   "failure_aware": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 100.0,
+    "complete_min": 100.0,
+    "complete_max": 100.0,
+    "complete_records_min": 9986,
+    "lost_fields_mean": 0.0,
+    "silent_mean": 0.0,
+    "silent_max": 0,
+    "wrong_total": 0,
+    "req_mean": 2.574337405701315,
+    "req_max": 2.612056879631484,
+    "wall_mean": 83.54,
+    "agree_err_mean": 0.0,
+    "agree_err_min": 0.0,
+    "agree_err_max": 0.0,
+    "cause_pct_mean": 100.0,
+    "cause_pct_min": 100.0,
+    "dup_mean": 0.3333333333333333,
+    "dup_max": 1,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 1,
+    "events": [
+     [],
+     [],
+     []
+    ]
+   },
+   "wall_ratio": 1.5647124929762126
+  },
+  "timeouts": {
+   "label": "Delayed responses",
+   "original": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 91.98210828493224,
+    "complete_min": 91.82855998397756,
+    "complete_max": 92.19907871019429,
+    "complete_records_min": 9170,
+    "lost_fields_mean": 815.3333333333334,
+    "silent_mean": 815.3333333333334,
+    "silent_max": 831,
+    "wrong_total": 0,
+    "req_mean": 2.0,
+    "req_max": 2.0,
+    "wall_mean": 105.06666666666666,
+    "agree_err_mean": 0.0848448476128235,
+    "agree_err_min": 0.0006968541135989,
+    "agree_err_max": 0.2460324296830549,
+    "cause_pct_mean": 0.0,
+    "cause_pct_min": 0.0,
+    "dup_mean": 0.0,
+    "dup_max": 0,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 0,
+    "events": [
+     [],
+     [],
+     []
+    ]
+   },
+   "failure_aware": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 100.0,
+    "complete_min": 100.0,
+    "complete_max": 100.0,
+    "complete_records_min": 9986,
+    "lost_fields_mean": 0.0,
+    "silent_mean": 0.0,
+    "silent_max": 0,
+    "wrong_total": 0,
+    "req_mean": 2.103778623406102,
+    "req_max": 2.106048467854997,
+    "wall_mean": 102.71999999999998,
+    "agree_err_mean": 0.0,
+    "agree_err_min": 0.0,
+    "agree_err_max": 0.0,
+    "cause_pct_mean": 100.0,
+    "cause_pct_min": 100.0,
+    "dup_mean": 0.0,
+    "dup_max": 0,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 0,
+    "events": [
+     [],
+     [],
+     []
+    ]
+   },
+   "wall_ratio": 0.9776649746192893
+  },
+  "server_errors": {
+   "label": "HTTP 503, resets",
+   "original": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 90.40990720341813,
+    "complete_min": 90.16623272581614,
+    "complete_max": 90.73703184458242,
+    "complete_records_min": 9004,
+    "lost_fields_mean": 978.0,
+    "silent_mean": 978.0,
+    "silent_max": 999,
+    "wrong_total": 0,
+    "req_mean": 2.0,
+    "req_max": 2.0,
+    "wall_mean": 47.923333333333325,
+    "agree_err_mean": 0.11240782556108303,
+    "agree_err_min": -0.0625967230226933,
+    "agree_err_max": 0.277324136425463,
+    "cause_pct_mean": 0.0,
+    "cause_pct_min": 0.0,
+    "dup_mean": 0.0,
+    "dup_max": 0,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 0,
+    "events": [
+     [],
+     [],
+     []
+    ]
+   },
+   "failure_aware": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 100.0,
+    "complete_min": 100.0,
+    "complete_max": 100.0,
+    "complete_records_min": 9986,
+    "lost_fields_mean": 0.0,
+    "silent_mean": 0.0,
+    "silent_max": 0,
+    "wrong_total": 0,
+    "req_mean": 2.1262100273716533,
+    "req_max": 2.1281794512317243,
+    "wall_mean": 45.32666666666666,
+    "agree_err_mean": 0.0,
+    "agree_err_min": 0.0,
+    "agree_err_max": 0.0,
+    "cause_pct_mean": 100.0,
+    "cause_pct_min": 100.0,
+    "dup_mean": 0.0,
+    "dup_max": 0,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 0,
+    "events": [
+     [],
+     [],
+     []
+    ]
+   },
+   "wall_ratio": 0.945816234263059
+  },
+  "malformed": {
+   "label": "Malformed bodies",
+   "original": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 91.98210828493224,
+    "complete_min": 91.82855998397756,
+    "complete_max": 92.19907871019429,
+    "complete_records_min": 9170,
+    "lost_fields_mean": 815.3333333333334,
+    "silent_mean": 815.3333333333334,
+    "silent_max": 831,
+    "wrong_total": 0,
+    "req_mean": 2.0,
+    "req_max": 2.0,
+    "wall_mean": 53.14333333333334,
+    "agree_err_mean": 0.0848448476128235,
+    "agree_err_min": 0.0006968541135989,
+    "agree_err_max": 0.2460324296830549,
+    "cause_pct_mean": 0.0,
+    "cause_pct_min": 0.0,
+    "dup_mean": 0.0,
+    "dup_max": 0,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 0,
+    "events": [
+     [],
+     [],
+     []
+    ]
+   },
+   "failure_aware": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 100.0,
+    "complete_min": 100.0,
+    "complete_max": 100.0,
+    "complete_records_min": 9986,
+    "lost_fields_mean": 0.0,
+    "silent_mean": 0.0,
+    "silent_max": 0,
+    "wrong_total": 0,
+    "req_mean": 2.103778623406102,
+    "req_max": 2.106048467854997,
+    "wall_mean": 48.326666666666675,
+    "agree_err_mean": 0.0,
+    "agree_err_min": 0.0,
+    "agree_err_max": 0.0,
+    "cause_pct_mean": 100.0,
+    "cause_pct_min": 100.0,
+    "dup_mean": 0.0,
+    "dup_max": 0,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 0,
+    "events": [
+     [],
+     [],
+     []
+    ]
+   },
+   "wall_ratio": 0.9093646114282131
+  },
+  "interrupted": {
+   "label": "Process kill",
+   "original": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 100.0,
+    "complete_min": 100.0,
+    "complete_max": 100.0,
+    "complete_records_min": 9986,
+    "lost_fields_mean": 0.0,
+    "silent_mean": 0.0,
+    "silent_max": 0,
+    "wrong_total": 0,
+    "req_mean": 2.8727551906001736,
+    "req_max": 3.1351892649709594,
+    "wall_mean": 78.08,
+    "agree_err_mean": 0.0,
+    "agree_err_min": 0.0,
+    "agree_err_max": 0.0,
+    "cause_pct_mean": 0.0,
+    "cause_pct_min": 0.0,
+    "dup_mean": 8714.333333333334,
+    "dup_max": 11335,
+    "dup_geo_max": 5668,
+    "dup_rdap_max": 5667,
+    "events": [
+     [
+      {
+       "event": "killed",
+       "t": 31.09,
+       "geo_requests": 5667
+      }
+     ],
+     [
+      {
+       "event": "killed",
+       "t": 23.09,
+       "geo_requests": 4280
+      }
+     ],
+     [
+      {
+       "event": "killed",
+       "t": 17.42,
+       "geo_requests": 3124
+      }
+     ]
+    ]
+   },
+   "failure_aware": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 100.0,
+    "complete_min": 100.0,
+    "complete_max": 100.0,
+    "complete_records_min": 9986,
+    "lost_fields_mean": 0.0,
+    "silent_mean": 0.0,
+    "silent_max": 0,
+    "wrong_total": 0,
+    "req_mean": 2.000033380065425,
+    "req_max": 2.000100140196275,
+    "wall_mean": 47.330000000000005,
+    "agree_err_mean": 0.0,
+    "agree_err_min": 0.0,
+    "agree_err_max": 0.0,
+    "cause_pct_mean": 100.0,
+    "cause_pct_min": 100.0,
+    "dup_mean": 0.3333333333333333,
+    "dup_max": 1,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 1,
+    "events": [
+     [
+      {
+       "event": "killed",
+       "t": 26.71,
+       "geo_requests": 5671
+      }
+     ],
+     [
+      {
+       "event": "killed",
+       "t": 20.35,
+       "geo_requests": 4278
+      }
+     ],
+     [
+      {
+       "event": "killed",
+       "t": 14.73,
+       "geo_requests": 3126
+      }
+     ]
+    ]
+   },
+   "wall_ratio": 0.606173155737705
+  },
+  "combined": {
+   "label": "Combined",
+   "original": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 85.09913879431204,
+    "complete_min": 83.73723212497497,
+    "complete_max": 86.4209893851392,
+    "complete_records_min": 8362,
+    "lost_fields_mean": 1642.0,
+    "silent_mean": 1642.0,
+    "silent_max": 1798,
+    "wrong_total": 0,
+    "req_mean": 2.8727551906001736,
+    "req_max": 3.1355898257560586,
+    "wall_mean": 98.48,
+    "agree_err_mean": -0.19101820707459174,
+    "agree_err_min": -0.2520833241427311,
+    "agree_err_max": -0.1128731041366961,
+    "cause_pct_mean": 0.0,
+    "cause_pct_min": 0.0,
+    "dup_mean": 7126.333333333333,
+    "dup_max": 9257,
+    "dup_geo_max": 4638,
+    "dup_rdap_max": 4619,
+    "events": [
+     [
+      {
+       "event": "killed",
+       "t": 39.93,
+       "geo_requests": 5670
+      }
+     ],
+     [
+      {
+       "event": "killed",
+       "t": 28.24,
+       "geo_requests": 4278
+      }
+     ],
+     [
+      {
+       "event": "killed",
+       "t": 23.24,
+       "geo_requests": 3125
+      }
+     ]
+    ]
+   },
+   "failure_aware": {
+    "runs": 3,
+    "seeds": [
+     1,
+     2,
+     3
+    ],
+    "complete_mean": 100.0,
+    "complete_min": 100.0,
+    "complete_max": 100.0,
+    "complete_records_min": 9986,
+    "lost_fields_mean": 0.0,
+    "silent_mean": 0.0,
+    "silent_max": 0,
+    "wrong_total": 0,
+    "req_mean": 2.212530876560518,
+    "req_max": 2.2239134788704185,
+    "wall_mean": 73.34666666666668,
+    "agree_err_mean": 0.0,
+    "agree_err_min": 0.0,
+    "agree_err_max": 0.0,
+    "cause_pct_mean": 100.0,
+    "cause_pct_min": 100.0,
+    "dup_mean": 0.3333333333333333,
+    "dup_max": 1,
+    "dup_geo_max": 0,
+    "dup_rdap_max": 1,
+    "events": [
+     [
+      {
+       "event": "killed",
+       "t": 37.22,
+       "geo_requests": 5670
+      }
+     ],
+     [
+      {
+       "event": "killed",
+       "t": 27.45,
+       "geo_requests": 4278
+      }
+     ],
+     [
+      {
+       "event": "killed",
+       "t": 20.41,
+       "geo_requests": 3123
+      }
+     ]
+    ]
+   },
+   "wall_ratio": 0.7447874356891417
+  }
+ },
+ "order": [
+  "clean",
+  "quota",
+  "rate_limit",
+  "timeouts",
+  "server_errors",
+  "malformed",
+  "interrupted",
+  "combined"
+ ]
+}
